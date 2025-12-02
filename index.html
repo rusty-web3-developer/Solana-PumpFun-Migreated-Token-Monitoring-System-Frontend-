@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/svg+xml" href="/pumpfun_logo.png" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <title>Pumpfun token monitor System</title>
+  <script>
+    (function() {
+      try {
+        const saved = localStorage.getItem('theme')
+        // Default to dark mode if no saved preference
+        const theme = saved || 'dark'
+        const root = document.documentElement
+        root.setAttribute('data-theme', theme)
+        if (theme === 'dark') { 
+          root.classList.add('dark')
+          if (document.body) document.body.classList.add('dark')
+        } else { 
+          root.classList.remove('dark')
+          if (document.body) document.body.classList.remove('dark')
+        }
+      } catch (e) {}
+    })()
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+</head>
+
+<body>
+  <div id="root"></div>
+  <script type="module" src="/src/main.jsx"></script>
+</body>
+
+</html>

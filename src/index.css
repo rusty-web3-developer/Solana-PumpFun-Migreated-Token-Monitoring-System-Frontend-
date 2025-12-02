@@ -1,0 +1,181 @@
+@import "tailwindcss";
+
+@layer base {
+  html { 
+    @apply bg-gray-50 text-gray-900;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+  html.dark {
+    @apply bg-gray-950 text-gray-100;
+  }
+  body { 
+    @apply font-sans bg-gray-50 text-gray-900;
+    background-color: var(--bg);
+    color: var(--text);
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+  body.dark {
+    @apply bg-gray-950 text-gray-100;
+  }
+}
+
+/* Light mode CSS variables */
+:root {
+  --bg: #f9fafb;
+  --surface: #ffffff;
+  --surface-elev: #ffffff;
+  --text: #111827;
+  --muted: #6b7280;
+  --border: #e5e7eb;
+  --chip-bg: #f3f4f6;
+  --accent: #2563eb;
+  --accent-border: #3b82f6;
+  --header-bg: #f3f4f6;
+}
+
+/* Dark mode CSS variables */
+:root.dark,
+html[data-theme="dark"],
+html.dark {
+  --bg: #030712;
+  --surface: #111827;
+  --surface-elev: #1f2937;
+  --text: #f9fafb;
+  --muted: #9ca3af;
+  --border: #374151;
+  --chip-bg: #1f2937;
+  --accent: #3b82f6;
+  --accent-border: #60a5fa;
+  --header-bg: #111827;
+}
+
+/* Ensure body gets dark class when html does */
+body.dark {
+  background-color: var(--bg);
+  color: var(--text);
+}
+
+/* ARCHITECT: Frozen column shadow provides visual cue that columns are pinned */
+/* TACTICIAN: Using box-shadow instead of border for cleaner look that doesn't affect layout */
+/* SKEPTIC: Shadow might be subtle on some monitors - consider adding a thin border as fallback */
+.sticky-col-shadow {
+  /* Background is set inline for header/body cells separately */
+  position: relative;
+}
+
+/* Enhanced shadow for frozen columns - more visible and professional */
+.sticky-col-shadow::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 1px;
+  pointer-events: none;
+  background: rgba(59, 130, 246, 0.3);
+  z-index: 1;
+}
+
+.sticky-col-shadow::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 1px;
+  bottom: 0;
+  width: 8px;
+  pointer-events: none;
+  background: linear-gradient(to right, rgba(0, 0, 0, 0.08), transparent);
+  z-index: 1;
+}
+
+html.dark .sticky-col-shadow::after {
+  background: rgba(96, 165, 250, 0.4);
+}
+
+html.dark .sticky-col-shadow::before {
+  background: linear-gradient(to right, rgba(0, 0, 0, 0.5), transparent);
+}
+
+/* Prevent shadow on last frozen column if it's the last visible column */
+.sticky-col-shadow:last-child::after,
+.sticky-col-shadow:last-child::before {
+  display: none;
+}
+
+/* Custom scrollbar for table */
+.custom-scroll::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+
+.custom-scroll::-webkit-scrollbar-track {
+  background: var(--bg);
+  border-radius: 6px;
+}
+
+.custom-scroll::-webkit-scrollbar-thumb {
+  background: var(--muted);
+  border-radius: 6px;
+  border: 2px solid var(--bg);
+}
+
+.custom-scroll::-webkit-scrollbar-thumb:hover {
+  background: var(--accent);
+}
+
+/* Better hover effect for table rows */
+tbody tr:hover td {
+  background-color: rgba(59, 130, 246, 0.05) !important;
+}
+
+html.dark tbody tr:hover td {
+  background-color: rgba(96, 165, 250, 0.1) !important;
+}
+
+/* Light mode backgrounds - default when NOT dark */
+html:not(.dark) tbody tr td {
+  background-color: #ffffff !important;
+}
+
+html:not(.dark) thead th {
+  background-color: #f3f4f6 !important;
+}
+
+html:not(.dark) tbody tr td.sticky-col-shadow {
+  background-color: #ffffff !important;
+}
+
+/* Dark mode backgrounds */
+html.dark tbody tr td {
+  background-color: transparent !important;
+}
+
+html.dark thead th {
+  background-color: #111827 !important;
+}
+
+html.dark tbody tr td.sticky-col-shadow {
+  background-color: #111827 !important;
+}
+
+/* Preserve background for frozen columns on hover */
+tbody tr:hover td.sticky-col-shadow {
+  background-color: rgba(59, 130, 246, 0.08) !important;
+}
+
+/* html.dark tbody tr:hover td.sticky-col-shadow {
+  background-color: rgba(96, 165, 250, 0.12) !important;
+} */
+
+/* Enhanced dropdown styling for better visibility */
+.dropdown-panel {
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 
+              0 10px 10px -5px rgba(0, 0, 0, 0.04),
+              0 0 0 1px rgba(0, 0, 0, 0.05);
+}
+
+html.dark .dropdown-panel {
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.5), 
+              0 10px 10px -5px rgba(0, 0, 0, 0.3),
+              0 0 0 1px rgba(255, 255, 255, 0.1);
+}
